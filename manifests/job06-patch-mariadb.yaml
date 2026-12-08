@@ -1,0 +1,10 @@
+spec:
+  template:
+    spec:
+      containers:
+      - name: mariadb
+        volumeMounts:
+        - { name: conf, mountPath: /etc/mysql/conf.d }
+      volumes:
+      - name: conf
+        configMap: { name: mariadb-conf }

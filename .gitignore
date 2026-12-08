@@ -1,0 +1,13 @@
+# Secrets et accès au cluster
+*.token
+node-token
+k3s.yaml
+kubeconfig*
+*.key
+*.pem
+.env
+
+# Fichiers temporaires
+*.bak
+*.swp
+get_helm.sh

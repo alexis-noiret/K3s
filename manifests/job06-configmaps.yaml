@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-conf
+  namespace: apps
+data:
+  default.conf: |
+    server {
+        listen 80;
+        add_header X-Cluster "k3s-demo" always;
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+        location /health {
+            return 200 "ok\n";
+        }
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mariadb-conf
+  namespace: apps
+data:
+  custom.cnf: |
+    [mysqld]
+    max_connections = 250
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci

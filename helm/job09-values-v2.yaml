@@ -1,0 +1,10 @@
+replicaCount: 3
+ui:
+  message: "Cluster K3s - Alexis - v2 (upgrade Helm)"
+  color: "#2e8b57"
+service:
+  type: NodePort
+  nodePort: 30090
+resources:
+  limits:   { cpu: 200m, memory: 128Mi }
+  requests: { cpu: 50m,  memory: 64Mi }

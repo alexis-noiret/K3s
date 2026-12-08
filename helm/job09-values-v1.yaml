@@ -1,0 +1,10 @@
+replicaCount: 2
+ui:
+  message: "Cluster K3s - Alexis - v1"
+  color: "#1e5aa8"
+service:
+  type: NodePort
+  nodePort: 30090
+resources:
+  limits:   { cpu: 200m, memory: 128Mi }
+  requests: { cpu: 50m,  memory: 64Mi }
